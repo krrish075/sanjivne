@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #fdfbfd;
+    --foreground: #1c191c;
+    --card: #ffffff;
+    --card-foreground: #1c191c;
+    --border: #e2e8f0;
+  }
+  
+  .dark {
+    --background: #120f12;
+    --foreground: #fcfbcf;
+    --card: #181418;
+    --card-foreground: #fcfbcf;
+    --border: #2d3748;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
