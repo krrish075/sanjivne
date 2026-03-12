@@ -12,10 +12,7 @@ export const AuthProvider = ({ children }) => {
       const token = localStorage.getItem("token");
       if (token) {
         try {
-          const res = await api.get("/patient/profile");
-          // If Doctor, role might need special check, but /patient/profile 
-          // essentially just returns the User schema ignoring passwords.
-          // Wait, patient/profile actually returns the User.
+          const res = await api.get("/auth/me");
           setUser({ ...res.data, token });
         } catch (error) {
           console.error("Failed to fetch user:", error);
